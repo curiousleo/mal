@@ -18,14 +18,13 @@ read :: proc() -> (string, os.Error) {
 			break loop
 		case '\r':
 			// Assumption: '\r' is always followed by '\n'
-			// os.read_at_least(os.stdin, buf, 1)
 			r, _, err := io.read_rune(st)
 			if err != nil {
 				return strings.to_string(sb), err
 			}
-			if r != '\n' {
-				return strings.to_string(sb), os.ERROR_INVALID_HANDLE
-			}
+			// if r != '\n' {
+			// 	return strings.to_string(sb), os.ERROR_EOF
+			// }
 			break loop
 		case:
 			strings.write_rune(&sb, r)
